@@ -1,0 +1,259 @@
+{
+  "best_model_name": "Random Forest",
+  "all_models_metrics": {
+    "Random Forest": {
+      "accuracy": 0.988,
+      "precision": 0.9754,
+      "recall": 0.9875,
+      "f1": 0.9814,
+      "roc_auc": 0.9987,
+      "confusion_matrix": [
+        [
+          1342,
+          16
+        ],
+        [
+          8,
+          634
+        ]
+      ]
+    },
+    "Extra Trees": {
+      "accuracy": 0.98,
+      "precision": 0.9631,
+      "recall": 0.9751,
+      "f1": 0.969,
+      "roc_auc": 0.9985,
+      "confusion_matrix": [
+        [
+          1334,
+          24
+        ],
+        [
+          16,
+          626
+        ]
+      ]
+    },
+    "Logistic Regression": {
+      "accuracy": 0.9855,
+      "precision": 0.9595,
+      "recall": 0.9969,
+      "f1": 0.9778,
+      "roc_auc": 0.9996,
+      "confusion_matrix": [
+        [
+          1331,
+          27
+        ],
+        [
+          2,
+          640
+        ]
+      ]
+    }
+  },
+  "feature_importance": {
+    "clock_period_ns": 0.54213,
+    "cell_delay_ns": 0.18881,
+    "logic_depth": 0.08711,
+    "setup_time_ns": 0.00495,
+    "net_delay_ns": 0.00422,
+    "cell_count": 0.00176,
+    "output_load_pf": 0.00144,
+    "fanout": 0.0011,
+    "input_slew_ns": 1e-05,
+    "design_type": -0.00043,
+    "path_type": -0.00079
+  },
+  "feature_ranges": {
+    "logic_depth": {
+      "min": 2.0,
+      "max": 50.0,
+      "mean": 25.822,
+      "median": 26.0,
+      "std": 14.0788
+    },
+    "cell_count": {
+      "min": 2.0,
+      "max": 110.0,
+      "mean": 55.6126,
+      "median": 55.0,
+      "std": 22.6568
+    },
+    "fanout": {
+      "min": 1.0,
+      "max": 14.0,
+      "mean": 5.0135,
+      "median": 5.0,
+      "std": 2.0245
+    },
+    "cell_delay_ns": {
+      "min": 0.03,
+      "max": 4.1684,
+      "mean": 2.0664,
+      "median": 2.0555,
+      "std": 1.13
+    },
+    "net_delay_ns": {
+      "min": 0.0559,
+      "max": 0.839,
+      "mean": 0.4293,
+      "median": 0.4286,
+      "std": 0.1047
+    },
+    "clock_period_ns": {
+      "min": 1.0,
+      "max": 10.0,
+      "mean": 4.3915,
+      "median": 4.0,
+      "std": 2.6099
+    },
+    "input_slew_ns": {
+      "min": 0.0382,
+      "max": 0.5829,
+      "mean": 0.3054,
+      "median": 0.305,
+      "std": 0.1361
+    },
+    "output_load_pf": {
+      "min": 0.0636,
+      "max": 4.616,
+      "mean": 0.6065,
+      "median": 0.5166,
+      "std": 0.3706
+    },
+    "setup_time_ns": {
+      "min": 0.1,
+      "max": 0.35,
+      "mean": 0.2245,
+      "median": 0.2237,
+      "std": 0.072
+    }
+  },
+  "categories": {
+    "design_type": [
+      "ALU",
+      "Adder",
+      "Counter",
+      "FIFO",
+      "FSM",
+      "Multiplier",
+      "SPI",
+      "UART"
+    ],
+    "path_type": [
+      "in_to_reg",
+      "reg_to_out",
+      "reg_to_reg"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Standard Safe ALU Path",
+      "description": "Short logic depth ALU register-to-register path with high slack.",
+      "data": {
+        "design_type": "ALU",
+        "path_type": "reg_to_reg",
+        "logic_depth": 12,
+        "cell_count": 28,
+        "fanout": 2,
+        "cell_delay_ns": 0.85,
+        "net_delay_ns": 0.15,
+        "clock_period_ns": 3.2,
+        "input_slew_ns": 0.12,
+        "output_load_pf": 0.25,
+        "setup_time_ns": 0.15
+      }
+    },
+    {
+      "name": "Critical Multiplier Path (Violation)",
+      "description": "Deep logic multiplier with heavy capacitive load and high cell delay.",
+      "data": {
+        "design_type": "Multiplier",
+        "path_type": "reg_to_reg",
+        "logic_depth": 44,
+        "cell_count": 95,
+        "fanout": 5,
+        "cell_delay_ns": 3.1,
+        "net_delay_ns": 0.58,
+        "clock_period_ns": 2.8,
+        "input_slew_ns": 0.35,
+        "output_load_pf": 0.75,
+        "setup_time_ns": 0.31
+      }
+    },
+    {
+      "name": "High Fanout UART Input Path",
+      "description": "Input-to-register path with high pin fanout and tight clock constraint.",
+      "data": {
+        "design_type": "UART",
+        "path_type": "in_to_reg",
+        "logic_depth": 32,
+        "cell_count": 68,
+        "fanout": 6,
+        "cell_delay_ns": 2.25,
+        "net_delay_ns": 0.42,
+        "clock_period_ns": 2.5,
+        "input_slew_ns": 0.28,
+        "output_load_pf": 0.52,
+        "setup_time_ns": 0.24
+      }
+    },
+    {
+      "name": "Fast FIFO Out Path (Safe)",
+      "description": "Output path with low slew and modest cell count meeting timing.",
+      "data": {
+        "design_type": "FIFO",
+        "path_type": "reg_to_out",
+        "logic_depth": 16,
+        "cell_count": 34,
+        "fanout": 3,
+        "cell_delay_ns": 1.15,
+        "net_delay_ns": 0.22,
+        "clock_period_ns": 3.0,
+        "input_slew_ns": 0.15,
+        "output_load_pf": 0.3,
+        "setup_time_ns": 0.18
+      }
+    },
+    {
+      "name": "Overloaded FSM State Path (Violation)",
+      "description": "State transition logic with excessive fanout and wire delay.",
+      "data": {
+        "design_type": "FSM",
+        "path_type": "reg_to_reg",
+        "logic_depth": 38,
+        "cell_count": 82,
+        "fanout": 7,
+        "cell_delay_ns": 2.75,
+        "net_delay_ns": 0.65,
+        "clock_period_ns": 2.4,
+        "input_slew_ns": 0.4,
+        "output_load_pf": 0.85,
+        "setup_time_ns": 0.29
+      }
+    }
+  ],
+  "numeric_features": [
+    "logic_depth",
+    "cell_count",
+    "fanout",
+    "cell_delay_ns",
+    "net_delay_ns",
+    "clock_period_ns",
+    "input_slew_ns",
+    "output_load_pf",
+    "setup_time_ns"
+  ],
+  "categorical_features": [
+    "design_type",
+    "path_type"
+  ],
+  "dataset_stats": {
+    "total_rows": 10000,
+    "features_count": 11,
+    "violation_rate": 0.3212,
+    "clean_rate": 0.6788
+  }
+}
